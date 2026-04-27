@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Tradeshow Executive | Ventixe Theme</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "background": "#F4F7FE",
+                "surface": "#FFFFFF",
+                "sidebar": "#0A192F",
+                "sidebar-hover": "#112240",
+                "navy": {
+                    DEFAULT: "#2B3674",
+                    100: "#A3AED0",
+                    50: "#8F9BBA"
+                },
+                "brand": {
+                    DEFAULT: "#4318FF",
+                    hover: "#3311DB",
+                    light: "#E9E3FF",
+                    100: "#F4F7FE"
+                },
+                "success": { DEFAULT: "#05CD99", light: "#E6FAF5" },
+                "warning": { DEFAULT: "#FFCE20", light: "#FFF9E5" },
+                "error": { DEFAULT: "#EE5D50", light: "#FDEDED" },
+                "info": { DEFAULT: "#3965FF", light: "#EBF0FF" },
+                "border": "#E2E8F0",
+              },
+              fontFamily: {
+                "headline": ["Plus Jakarta Sans", "sans-serif"],
+                "body": ["Plus Jakarta Sans", "sans-serif"],
+                "label": ["Plus Jakarta Sans", "sans-serif"]
+              },
+              boxShadow: {
+                'soft': '0px 18px 40px rgba(112, 144, 176, 0.12)',
+                'soft-sm': '0px 8px 20px rgba(112, 144, 176, 0.08)',
+                'brand': '0px 10px 20px rgba(67, 24, 255, 0.25)',
+              },
+              borderRadius: {
+                'xl': '14px',
+                '2xl': '20px',
+                '3xl': '24px'
+              }
+            },
+          },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F4F7FE; color: #2B3674; }
+        h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #E2E8F0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #A3AED0; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .kpi-pattern { background-image: radial-gradient(circle at 2px 2px, rgba(0,0,0,0.03) 1px, transparent 0); background-size: 16px 16px; }
+        .kpi-card:hover .icon-bounce { transform: translateY(-4px); }
+
+        .page { display: none; opacity: 0; transition: opacity 0.3s ease; }
+        .page.active { display: block; opacity: 1; }
+        .page.fade-in { animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="selection:bg-brand-light selection:text-brand">
+
+    <!-- ═══════════════════════════════════════════
+         SIDEBAR NAVIGATION
+    ═══════════════════════════════════════════ -->
+    <aside class="fixed top-0 left-0 w-20 hover:w-64 h-screen bg-sidebar z-[70] hidden lg:flex flex-col shadow-2xl transition-all duration-300 overflow-hidden group border-r border-sidebar-hover">
+        <!-- Logo Area -->
+        <div class="h-[72px] w-64 flex items-center px-6 border-b border-white/10 shrink-0 cursor-pointer" onclick="switchPage('dashboard')">
+            <div class="w-8 h-8 shrink-0 bg-brand rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-brand tracking-tighter">T</div>
+            <span class="ml-4 text-xl font-bold tracking-tight text-white font-headline opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Tradeshows</span>
+        </div>
+        
+        <!-- Menu Items -->
+        <nav class="flex-1 w-64 py-6 px-4 space-y-2 overflow-y-auto overflow-x-hidden flex flex-col">
+            <!-- Submenu Header -->
+            <div class="pb-1">
+                <p class="px-3 text-[10px] font-bold text-white/40 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Trade Shows</p>
+            </div>
+            
+            <a href="#" data-page="dashboard" class="sidebar-link flex items-center px-3 py-3 bg-brand text-white rounded-xl transition-all shadow-brand" title="Dashboard">
+                <span class="material-symbols-outlined text-[24px] shrink-0">space_dashboard</span>
+                <span class="ml-4 text-sm font-bold tracking-wide opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Dashboard</span>
+            </a>
+            
+            <a href="#" data-page="admin" class="sidebar-link flex items-center px-3 py-3 text-white/60 hover:bg-sidebar-hover hover:text-white rounded-xl transition-all" title="Admin Config">
+                <span class="material-symbols-outlined text-[24px] shrink-0">admin_panel_settings</span>
+                <span class="ml-4 text-sm font-semibold tracking-wide opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Admin Config</span>
+            </a>
+
+            <a href="#" data-page="leads" class="sidebar-link flex items-center px-3 py-3 text-white/60 hover:bg-sidebar-hover hover:text-white rounded-xl transition-all" title="Lead Details">
+                <span class="material-symbols-outlined text-[24px] shrink-0">contacts</span>
+                <span class="ml-4 text-sm font-semibold tracking-wide opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Lead Details</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════
+         UNIVERSAL HEADER
+    ═══════════════════════════════════════════ -->
+    <header class="bg-surface/80 backdrop-blur-xl flex justify-between items-center w-full lg:w-[calc(100%-5rem)] px-8 py-4 fixed top-0 left-0 lg:left-20 z-50 shadow-soft-sm transition-all duration-300">
+        <div class="flex items-center gap-8">
+            <span class="text-xl font-bold tracking-tight text-navy font-headline hidden lg:block border-r border-border pr-8">Tradeshow Events</span>
+            <div class="flex lg:hidden items-center gap-2">
+                <div class="w-8 h-8 bg-brand rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-brand tracking-tighter">T</div>
+            </div>
+        </div>
+        <div class="flex items-center gap-5">
+            <div class="hidden sm:flex items-center gap-2 text-navy font-bold text-[13px] bg-background px-4 py-2 rounded-xl">
+                <span class="text-brand">06:12 PM</span>
+                <span class="w-1 h-1 rounded-full bg-border"></span>
+                <span class="text-navy-100">Asia/Kolkata</span>
+            </div>
+            <button class="p-2 text-navy-100 hover:text-brand hover:bg-brand-light transition-all rounded-full relative">
+                <span class="material-symbols-outlined text-[24px]">notifications</span>
+                <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full ring-2 ring-surface"></span>
+            </button>
+            <div class="h-10 w-10 rounded-full flex items-center justify-center font-bold overflow-hidden cursor-pointer shadow-soft-sm">
+                <img alt="User profile avatar" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=face&auto=format"/>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE 1: DASHBOARD (LIST OF EVENTS)
+    ═══════════════════════════════════════════ -->
+    <div id="page-dashboard" class="page active fade-in lg:pl-20">
+        <main class="pt-28 pb-16 px-8 max-w-[1600px] mx-auto min-h-screen">
+            <!-- Stats Summary -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 mt-2">
+                <div class="relative p-6 rounded-[24px] shadow-soft overflow-hidden group hover:-translate-y-1 transition-all duration-300 min-h-[160px] flex flex-col justify-end cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Total Events" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-navy/20 group-hover:from-brand/90 transition-colors duration-500"></div>
+                    <div class="relative z-10 flex justify-between items-end">
+                        <div>
+                            <p class="text-xs font-bold text-white/80 uppercase tracking-widest mb-1">Total Events</p>
+                            <p class="text-4xl font-bold text-white">28</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-sm">
+                            <span class="material-symbols-outlined text-[20px]">event_note</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative p-6 rounded-[24px] shadow-soft overflow-hidden group hover:-translate-y-1 transition-all duration-300 min-h-[160px] flex flex-col justify-end cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Active Now" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-navy/20 group-hover:from-success/90 transition-colors duration-500"></div>
+                    <div class="relative z-10 flex justify-between items-end">
+                        <div>
+                            <p class="text-xs font-bold text-white/80 uppercase tracking-widest mb-1 flex items-center gap-1.5">
+                                <span class="w-2 h-2 bg-success rounded-full animate-pulse shadow-[0_0_8px_rgba(5,205,153,0.8)]"></span>
+                                Active Now
+                            </p>
+                            <p class="text-4xl font-bold text-white">04</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-sm">
+                            <span class="material-symbols-outlined text-[20px]">play_circle</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative p-6 rounded-[24px] shadow-soft overflow-hidden group hover:-translate-y-1 transition-all duration-300 min-h-[160px] flex flex-col justify-end cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1505852903341-fc8d3db10436?w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Upcoming" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-navy/20 group-hover:from-warning/90 transition-colors duration-500"></div>
+                    <div class="relative z-10 flex justify-between items-end">
+                        <div>
+                            <p class="text-xs font-bold text-white/80 uppercase tracking-widest mb-1">Upcoming</p>
+                            <p class="text-4xl font-bold text-white">12</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-sm">
+                            <span class="material-symbols-outlined text-[20px]">schedule</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative p-6 rounded-[24px] shadow-soft overflow-hidden group hover:-translate-y-1 transition-all duration-300 min-h-[160px] flex flex-col justify-end cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32b7?w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0" alt="Completed" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-navy/20 group-hover:from-navy-50/90 transition-colors duration-500"></div>
+                    <div class="relative z-10 flex justify-between items-end">
+                        <div>
+                            <p class="text-xs font-bold text-white/80 uppercase tracking-widest mb-1">Completed</p>
+                            <p class="text-4xl font-bold text-white">12</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-sm">
+                            <span class="material-symbols-outlined text-[20px]">task_alt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filters & Export -->
+            <div class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4 mb-6">
+                <div class="flex flex-wrap gap-2 p-1.5 bg-surface rounded-2xl shadow-soft" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn bg-brand text-white px-5 py-2 rounded-xl font-bold text-sm shadow-brand transition-all">All Events</button>
+                    <button data-filter="active" class="filter-btn px-5 py-2 text-navy-100 hover:text-navy hover:bg-background transition-all rounded-xl text-sm font-bold">Active</button>
+                    <button data-filter="upcoming" class="filter-btn px-5 py-2 text-navy-100 hover:text-navy hover:bg-background transition-all rounded-xl text-sm font-bold">Upcoming</button>
+                    <button data-filter="completed" class="filter-btn px-5 py-2 text-navy-100 hover:text-navy hover:bg-background transition-all rounded-xl text-sm font-bold">Completed</button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="relative group hidden md:block">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-navy-100 text-[20px] group-focus-within:text-brand transition-colors">search</span>
+                        <input class="bg-surface border border-border rounded-xl pl-12 pr-4 py-2.5 text-sm w-64 focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all outline-none text-navy placeholder:text-navy-100 font-medium shadow-sm" placeholder="Search events..." type="text"/>
+                    </div>
+                    <button class="bg-surface text-navy px-4 py-2.5 rounded-xl flex items-center gap-2 font-bold shadow-soft hover:shadow-soft-sm transition-all text-sm border border-border">
+                        <span class="material-symbols-outlined text-[18px] text-navy-100">file_download</span>
+                        Export
+                    </button>
+                    <button class="bg-brand text-white px-5 py-2.5 rounded-xl flex items-center gap-2 font-bold shadow-brand hover:bg-brand-hover transition-all text-sm">
+                        <span class="material-symbols-outlined text-[18px]">add</span>
+                        New Event
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trade Shows Table -->
+            <div class="bg-surface rounded-[24px] shadow-soft overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[900px]">
+                        <thead>
+                            <tr class="bg-surface border-b border-border">
+                                <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide">Event Details</th>
+                                <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide">Total Leads</th>
+                                <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide">Location</th>
+                                <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide">Team</th>
+                                <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-border/50">
+                            <!-- Click routes to EVENT DETAILS -->
+                            <tr data-status="active" class="portfolio-row hover:bg-background/50 transition-colors cursor-pointer group" onclick="switchPage('event-details')">
+                                <td class="px-8 py-5">
+                                    <div class="relative h-32 rounded-2xl overflow-hidden flex items-end p-5 shadow-soft-sm group-hover:shadow-soft transition-all w-80 group/img">
+                                        <img alt="Tech Expo" class="absolute inset-0 w-full h-full object-cover brightness-[0.6] group-hover/img:scale-105 transition-transform duration-700" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80"/>
+                                        <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/40 to-transparent"></div>
+                                        <div class="relative z-10">
+                                            <p class="font-headline font-bold text-white text-lg leading-tight mb-1 group-hover/img:text-brand-light transition-colors">CES 2024</p>
+                                            <p class="text-xs text-white/90 font-medium flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Jan 09 – 12, 2024</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-5">
+                                    <p class="text-lg font-bold text-navy">2,842</p>
+                                    <p class="text-xs font-medium text-success flex items-center"><span class="material-symbols-outlined text-[14px]">trending_up</span> +12%</p>
+                                </td>
+                                <td class="px-8 py-5">
+                                    <p class="text-sm font-semibold text-navy">Las Vegas Convention Center</p>
+                                    <p class="text-xs text-navy-100">Nevada, USA</p>
+                                </td>
+                                <td class="px-8 py-5">
+                                    <div class="flex -space-x-2">
+                                        <img class="w-8 h-8 rounded-full border-2 border-surface object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&h=64&fit=crop&auto=format"/>
+                                        <img class="w-8 h-8 rounded-full border-2 border-surface object-cover" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=64&h=64&fit=crop&auto=format"/>
+                                        <div class="w-8 h-8 rounded-full border-2 border-surface bg-background flex items-center justify-center text-xs font-bold text-navy-100">+1</div>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-5">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold bg-success-light text-success">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-success mr-2"></span> Active
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr data-status="upcoming" class="portfolio-row hover:bg-background/50 transition-colors cursor-pointer group" onclick="switchPage('event-details')">
+                                <td class="px-8 py-5">
+                                    <div class="relative h-32 rounded-2xl overflow-hidden flex items-end p-5 shadow-soft-sm group-hover:shadow-soft transition-all w-80 group/img">
+                                        <img alt="Nature Summit" class="absolute inset-0 w-full h-full object-cover brightness-[0.6] group-hover/img:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY7Khl5xtHX0mFBrh_lKVtNgvZwxAFQ_J1ACvuoeOwx4pcROZUe5V6vKGjkgvz2FzjYbSsyEU_RdhOC5gCjeuz9zTthAFfbvpUOFGpKQbn3cNFf0mZdCV-6eK5LRPwofySQGOeMxaMczSKiENpJ70crKjruCgZ1A3vqA4MhKGkpnFwmjHhpiqGSiKHs994adEuBcF6AbuorufHfSwxKLVQvqHj5ZlOX3QxwUn8P92vfLCwo0kiVp2reSpbX65GeVXl7qFYkG3Fjks"/>
+                                        <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/40 to-transparent"></div>
+                                        <div class="relative z-10">
+                                            <p class="font-headline font-bold text-white text-lg leading-tight mb-1 group-hover/img:text-brand-light transition-colors">Eco-Systems Summit</p>
+                                            <p class="text-xs text-white/90 font-medium flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Nov 04 – 08, 2026</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-5">
+                                    <p class="text-lg font-bold text-navy">1,420</p>
+                                    <p class="text-xs font-medium text-navy-100 flex items-center">Pre-registered</p>
+                                </td>
+                                <td class="px-8 py-5">
+                                    <p class="text-sm font-semibold text-navy">Moscone Center</p>
+                                    <p class="text-xs text-navy-100">San Francisco, CA</p>
+                                </td>
+                                <td class="px-8 py-5">
+                                    <div class="flex -space-x-2">
+                                        <img class="w-8 h-8 rounded-full border-2 border-surface object-cover" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=64&h=64&fit=crop&auto=format"/>
+                                        <img class="w-8 h-8 rounded-full border-2 border-surface object-cover" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=64&h=64&fit=crop&auto=format"/>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-5">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold bg-warning-light text-warning">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-warning mr-2"></span> Upcoming
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════
+         PAGE 2: EVENT DETAILS (KPIs, Team, Leads)
+    ═══════════════════════════════════════════ -->
+    <div id="page-event-details" class="page lg:pl-20">
+        <main class="pt-24 px-8 pb-12 max-w-[1600px] mx-auto min-h-screen">
+            
+            <!-- Breadcrumb / Back Button -->
+            <button onclick="switchPage('dashboard')" class="flex items-center gap-2 text-navy-100 hover:text-brand font-bold text-sm mb-4 transition-colors">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span> Back to All Events
+            </button>
+
+            <!-- Hero Section -->
+            <section class="relative h-[240px] rounded-[24px] overflow-hidden mb-8 shadow-soft group">
+                <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&auto=format&fit=crop&q=80" alt="Tech Conference Hall"/>
+                <div class="absolute inset-0 bg-navy/60 backdrop-blur-[2px] flex flex-col justify-end p-8">
+                    <div class="flex justify-between items-end">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2 bg-success-light/90 backdrop-blur-md px-3 py-1 rounded-lg w-fit">
+                                <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+                                <span class="text-xs font-bold text-success tracking-wide">Live Now</span>
+                            </div>
+                            <h1 class="text-4xl font-bold text-white tracking-tight">CES 2024</h1>
+                            <p class="text-white/80 flex items-center gap-4 text-sm font-medium">
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">calendar_month</span> Jan 9 - 12, 2024</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">location_on</span> Las Vegas Convention Center</span>
+                            </p>
+                        </div>
+                        <div class="bg-surface/10 backdrop-blur-md px-6 py-4 rounded-xl border border-white/20 text-right">
+                            <p class="text-xs text-white/70 font-bold mb-1 uppercase tracking-wider">Total Attendees</p>
+                            <p class="text-3xl font-bold text-white">182,450</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KPI Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4 mb-12">
+                <div class="kpi-card relative group bg-indigo-50 p-5 rounded-[20px] shadow-sm hover:shadow-indigo-200/50 transition-all border border-indigo-100 kpi-pattern">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="p-2 bg-indigo-600 rounded-xl icon-bounce transition-transform text-white">
+                                <span class="material-symbols-outlined text-lg">hub</span>
+                            </div>
+                            <span class="text-indigo-700 text-[10px] font-black bg-indigo-100 px-2 py-1 rounded-lg">+12%</span>
+                        </div>
+                        <p class="text-xs font-semibold text-indigo-900/40 mb-0.5">Total Leads</p>
+                        <p class="text-2xl font-black font-manrope text-indigo-900">2,842</p>
+                    </div>
+                </div>
+                <div class="kpi-card relative group bg-emerald-50 p-5 rounded-[20px] shadow-sm hover:shadow-emerald-200/50 transition-all border border-emerald-100 kpi-pattern">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="p-2 bg-emerald-600 rounded-xl icon-bounce transition-transform text-white">
+                                <span class="material-symbols-outlined text-lg">verified_user</span>
+                            </div>
+                            <span class="text-emerald-700 text-[10px] font-black bg-emerald-100 px-2 py-1 rounded-lg">+8%</span>
+                        </div>
+                        <p class="text-xs font-semibold text-emerald-900/40 mb-0.5">Complete</p>
+                        <p class="text-2xl font-black font-manrope text-emerald-900">1,950</p>
+                    </div>
+                </div>
+                <div class="kpi-card relative group bg-amber-50 p-5 rounded-[20px] shadow-sm hover:shadow-amber-200/50 transition-all border border-amber-100 kpi-pattern">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="p-2 bg-amber-500 rounded-xl icon-bounce transition-transform text-white">
+                                <span class="material-symbols-outlined text-lg">rule_folder</span>
+                            </div>
+                            <span class="text-amber-700 text-[10px] font-black bg-amber-100 px-2 py-1 rounded-lg">-2%</span>
+                        </div>
+                        <p class="text-xs font-semibold text-amber-900/40 mb-0.5">Incomplete</p>
+                        <p class="text-2xl font-black font-manrope text-amber-900">892</p>
+                    </div>
+                </div>
+                <div class="kpi-card relative group bg-violet-50 p-5 rounded-[20px] shadow-sm hover:shadow-violet-200/50 transition-all border border-violet-100 kpi-pattern">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="p-2 bg-violet-600 rounded-xl icon-bounce transition-transform text-white">
+                                <span class="material-symbols-outlined text-lg">rocket_launch</span>
+                            </div>
+                            <span class="text-violet-700 text-[10px] font-black bg-violet-100 px-2 py-1 rounded-lg">+15%</span>
+                        </div>
+                        <p class="text-xs font-semibold text-violet-900/40 mb-0.5">Enriched</p>
+                        <p class="text-2xl font-black font-manrope text-violet-900">2,105</p>
+                    </div>
+                </div>
+                <div class="kpi-card relative group bg-sky-50 p-5 rounded-[20px] shadow-sm hover:shadow-sky-200/50 transition-all border border-sky-100 kpi-pattern">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="p-2 bg-sky-600 rounded-xl icon-bounce transition-transform text-white">
+                                <span class="material-symbols-outlined text-lg">cloud_sync</span>
+                            </div>
+                            <span class="text-sky-700 text-[10px] font-black bg-sky-100 px-2 py-1 rounded-lg">Synced</span>
+                        </div>
+                        <p class="text-xs font-semibold text-sky-900/40 mb-0.5">CRM Sync</p>
+                        <p class="text-2xl font-black font-manrope text-sky-900">1,420</p>
+                    </div>
+                </div>
+                <div class="kpi-card relative group bg-teal-50 p-5 rounded-[20px] shadow-sm hover:shadow-teal-200/50 transition-all border border-teal-100 kpi-pattern">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="p-2 bg-teal-600 rounded-xl icon-bounce transition-transform text-white">
+                                <span class="material-symbols-outlined text-lg">stars</span>
+                            </div>
+                            <span class="text-teal-700 text-[10px] font-black bg-teal-100 px-2 py-1 rounded-lg">+5%</span>
+                        </div>
+                        <p class="text-xs font-semibold text-teal-900/40 mb-0.5">Qualified</p>
+                        <p class="text-2xl font-black font-manrope text-teal-900">648</p>
+                    </div>
+                </div>
+                <div class="kpi-card relative group bg-gradient-to-br from-rose-600 to-rose-800 p-5 rounded-[20px] shadow-xl hover:shadow-rose-500/30 transition-all">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="p-2 bg-white/20 rounded-xl icon-bounce transition-transform text-white">
+                                <span class="material-symbols-outlined text-lg">local_fire_department</span>
+                            </div>
+                            <span class="text-white text-[10px] font-black bg-white/20 px-2 py-1 rounded-lg">+24%</span>
+                        </div>
+                        <p class="text-xs font-semibold text-rose-100 mb-0.5">Hot Leads</p>
+                        <p class="text-2xl font-black text-white">156</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Performance Section -->
+            <div class="mb-12">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-navy">Team Performance</h3>
+                        <p class="text-navy-100 text-sm font-medium">Individual lead acquisition and quality metrics</p>
+                    </div>
+                    <button class="flex items-center gap-2 px-4 py-2 bg-brand text-white rounded-xl font-bold text-sm shadow-brand hover:bg-brand-hover transition-all">
+                        <span class="material-symbols-outlined text-lg">group_add</span> Add Team Member
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Member Tile 1 -->
+                    <div class="bg-surface p-6 rounded-[24px] shadow-soft border border-border group hover:-translate-y-1 hover:shadow-soft-sm transition-all duration-300">
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="relative">
+                                <img class="w-14 h-14 rounded-full object-cover shadow-sm" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=128&h=128&fit=crop&crop=face&auto=format" alt="Alex Rivers"/>
+                                <div class="absolute -top-1 -right-1 w-6 h-6 bg-warning text-white rounded-full flex items-center justify-center text-[11px] font-black border-2 border-surface shadow-sm">1</div>
+                            </div>
+                            <div>
+                                <p class="font-bold text-navy text-lg group-hover:text-brand transition-colors">Alex Rivers</p>
+                                <p class="text-xs font-semibold text-navy-100 uppercase tracking-widest mt-0.5">Team Lead</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col gap-3 mt-4">
+                            <div class="flex items-center justify-between p-3.5 bg-background rounded-xl border border-border group-hover:bg-brand-light/40 group-hover:border-brand/20 transition-colors">
+                                <span class="text-xs font-bold text-navy-100 group-hover:text-brand uppercase tracking-wider flex items-center gap-2 transition-colors">
+                                    <span class="material-symbols-outlined text-[18px]">hub</span> Total Leads
+                                </span>
+                                <span class="text-xl font-black text-navy group-hover:text-brand transition-colors">842</span>
+                            </div>
+                            <div class="flex items-center justify-between px-3 py-1">
+                                <span class="text-xs font-semibold text-navy-100 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-error shadow-sm"></span> Hot Leads</span>
+                                <span class="text-sm font-bold text-navy">102</span>
+                            </div>
+                            <div class="flex items-center justify-between px-3 py-1">
+                                <span class="text-xs font-semibold text-navy-100 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-success shadow-sm"></span> Completed Leads</span>
+                                <span class="text-sm font-bold text-navy">650</span>
+                            </div>
+                            <div class="flex items-center justify-between px-3 py-1">
+                                <span class="text-xs font-semibold text-navy-100 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-warning shadow-sm"></span> Incomplete Leads</span>
+                                <span class="text-sm font-bold text-navy">192</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Specific Lead Details Table -->
+            <div id="lead-details-section">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold text-navy">Lead Details</h3>
+                </div>
+
+                <!-- Unified Filter Bar -->
+                <div class="flex items-center gap-3 mb-6 w-full overflow-x-auto no-scrollbar pb-2">
+                    <div class="relative group flex-1 min-w-[320px]">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-navy-100 group-focus-within:text-brand transition-colors">search</span>
+                        <input class="w-full pl-12 pr-4 py-3 bg-surface border border-border rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all text-sm text-navy font-medium outline-none shadow-sm" placeholder="Search leads..." type="text"/>
+                    </div>
+                    
+                    <div class="relative group min-w-[180px] shrink-0">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-navy-100 group-focus-within:text-brand transition-colors">filter_list</span>
+                        <select class="w-full pl-11 pr-8 py-3 bg-surface border border-border shadow-sm rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all text-sm text-navy font-medium outline-none appearance-none cursor-pointer">
+                            <option>Buying Intent: All</option>
+                            <option>High Intent</option>
+                            <option>Medium Intent</option>
+                            <option>Low Intent</option>
+                        </select>
+                    </div>
+                    <div class="relative group min-w-[160px] shrink-0">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-navy-100 group-focus-within:text-brand transition-colors">hub</span>
+                        <select class="w-full pl-11 pr-8 py-3 bg-surface border border-border shadow-sm rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all text-sm text-navy font-medium outline-none appearance-none cursor-pointer">
+                            <option>Status: All</option>
+                            <option>Synced to CRM</option>
+                            <option>Mautic Only</option>
+                            <option>Pending Sync</option>
+                        </select>
+                    </div>
+
+                    <div class="w-px h-8 bg-border shrink-0 mx-1"></div>
+                    
+                    <button class="bg-surface text-navy px-4 py-3 border border-border rounded-xl flex items-center justify-center gap-2 font-bold shadow-soft hover:shadow-soft-sm transition-all text-sm shrink-0 whitespace-nowrap">
+                        <span class="material-symbols-outlined text-[18px]">download</span> Export CSV
+                    </button>
+                    <button class="bg-brand text-white px-5 py-3 rounded-xl flex items-center justify-center gap-2 font-bold shadow-brand hover:bg-brand-hover transition-all text-sm shrink-0 whitespace-nowrap">
+                        <span class="material-symbols-outlined text-[18px]">add</span> Add Lead
+                    </button>
+                </div>
+
+                <!-- Leads Table -->
+                <div class="bg-surface rounded-[24px] shadow-soft overflow-hidden border border-border">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[1000px]">
+                            <thead>
+                                <tr class="bg-background border-b border-border">
+                                    <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide">Contact Info</th>
+                                    <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide">Firmographics</th>
+                                    <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide">Enrichment</th>
+                                    <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide text-center">Integration</th>
+                                    <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide">Intent</th>
+                                    <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-border/50">
+                                <tr class="hover:bg-background/50 transition-colors group">
+                                    <td class="px-8 py-5">
+                                        <div class="flex items-center gap-4">
+                                            <div class="w-10 h-10 rounded-full bg-brand-light flex items-center justify-center text-brand font-bold text-sm">SM</div>
+                                            <div>
+                                                <p class="font-bold text-navy text-sm">Sarah Mitchell</p>
+                                                <p class="text-xs font-medium text-navy-100">sarah.m@techflow.io</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-5">
+                                        <p class="font-bold text-navy text-sm">TechFlow Systems</p>
+                                        <p class="text-xs font-medium text-navy-100">VP Architecture</p>
+                                    </td>
+                                    <td class="px-8 py-5">
+                                        <div class="flex items-center gap-2 text-xs font-semibold text-navy">
+                                            <span class="material-symbols-outlined text-[16px] text-navy-100">alternate_email</span> Verified Email
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-5 text-center">
+                                        <span class="px-3 py-1 bg-background text-navy-100 border border-border rounded-lg text-xs font-bold">Salesforce</span>
+                                    </td>
+                                    <td class="px-8 py-5">
+                                        <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold bg-error-light text-error">High Intent</span>
+                                    </td>
+                                    <td class="px-8 py-5">
+                                        <button class="text-brand font-bold text-sm hover:underline">View Profile</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE 3: ADMIN CONFIG
+    ═══════════════════════════════════════════ -->
+    <div id="page-admin" class="page lg:pl-20">
+        <main class="pt-24 px-8 pb-12 max-w-[1600px] mx-auto min-h-screen">
+            
+            <!-- Tabs and Actions Header -->
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-8 bg-surface p-2.5 rounded-[24px] shadow-soft border border-border">
+                <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                    <button data-admin-tab="details" onclick="switchAdminTab('details')" class="admin-tab-btn px-5 py-3 bg-brand text-white rounded-xl text-sm font-bold flex items-center gap-2 whitespace-nowrap shadow-brand transition-all">
+                        <span class="material-symbols-outlined text-[18px]">info</span> Trade Show Details
+                    </button>
+                    <button data-admin-tab="users" onclick="switchAdminTab('users')" class="admin-tab-btn px-5 py-3 text-navy-100 hover:text-navy hover:bg-background rounded-xl text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all">
+                        <span class="material-symbols-outlined text-[18px]">badge</span> Trade Show User
+                    </button>
+                    <button data-admin-tab="images" onclick="switchAdminTab('images')" class="admin-tab-btn px-5 py-3 text-navy-100 hover:text-navy hover:bg-background rounded-xl text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all">
+                        <span class="material-symbols-outlined text-[18px]">imagesmode</span> Trade Show Images
+                    </button>
+                </div>
+                <div id="admin-actions" class="flex items-center gap-3 shrink-0 px-2">
+                    <button class="bg-brand text-white px-6 py-2.5 rounded-xl flex items-center gap-2 font-bold shadow-brand hover:bg-brand-hover transition-all text-sm">
+                        <span class="material-symbols-outlined text-[18px]">edit</span> Update
+                    </button>
+                    <button class="bg-surface text-navy px-5 py-2.5 border border-border rounded-xl flex items-center gap-2 font-bold shadow-sm hover:shadow-soft-sm transition-all text-sm">
+                        <span class="material-symbols-outlined text-[18px]">arrow_back</span> Back
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content: Details -->
+            <div id="admin-tab-details" class="admin-tab-content block fade-in bg-surface p-8 rounded-[24px] shadow-soft border border-border">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[11px] font-bold text-navy-100 uppercase tracking-widest ml-1">Name</label>
+                        <div class="flex items-center bg-surface border border-border rounded-xl overflow-hidden focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 transition-all shadow-sm">
+                            <div class="px-3 py-3 bg-background border-r border-border text-navy-100 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">badge</span></div>
+                            <input type="text" class="w-full bg-transparent border-none text-sm font-bold text-navy focus:ring-0 px-4" value="Calendar Test Trade Show 2">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[11px] font-bold text-navy-100 uppercase tracking-widest ml-1">City</label>
+                        <div class="flex items-center bg-surface border border-border rounded-xl overflow-hidden focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 transition-all shadow-sm">
+                            <div class="px-3 py-3 bg-background border-r border-border text-navy-100 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">location_city</span></div>
+                            <input type="text" class="w-full bg-transparent border-none text-sm font-bold text-navy focus:ring-0 px-4" value="New York">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[11px] font-bold text-navy-100 uppercase tracking-widest ml-1">Location</label>
+                        <div class="flex items-center bg-surface border border-border rounded-xl overflow-hidden focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 transition-all shadow-sm">
+                            <div class="px-3 py-3 bg-background border-r border-border text-navy-100 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">location_on</span></div>
+                            <input type="text" class="w-full bg-transparent border-none text-sm font-bold text-navy focus:ring-0 px-4" value="New York">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[11px] font-bold text-navy-100 uppercase tracking-widest ml-1">Latitude</label>
+                        <div class="flex items-center bg-surface border border-border rounded-xl overflow-hidden focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 transition-all shadow-sm">
+                            <div class="px-3 py-3 bg-background border-r border-border text-navy-100 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">explore</span></div>
+                            <input type="text" class="w-full bg-transparent border-none text-sm font-bold text-navy focus:ring-0 px-4" value="0">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[11px] font-bold text-navy-100 uppercase tracking-widest ml-1">Longitude</label>
+                        <div class="flex items-center bg-surface border border-border rounded-xl overflow-hidden focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 transition-all shadow-sm">
+                            <div class="px-3 py-3 bg-background border-r border-border text-navy-100 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">explore</span></div>
+                            <input type="text" class="w-full bg-transparent border-none text-sm font-bold text-navy focus:ring-0 px-4" value="0">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[11px] font-bold text-navy-100 uppercase tracking-widest ml-1">Lead Count</label>
+                        <div class="flex items-center bg-surface border border-border rounded-xl overflow-hidden focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 transition-all shadow-sm">
+                            <div class="px-3 py-3 bg-background border-r border-border text-navy-100 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">hub</span></div>
+                            <input type="text" class="w-full bg-transparent border-none text-sm font-bold text-navy focus:ring-0 px-4" value="28">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[11px] font-bold text-navy-100 uppercase tracking-widest ml-1">Start Date</label>
+                        <div class="flex items-center bg-surface border border-border rounded-xl overflow-hidden focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 transition-all shadow-sm">
+                            <div class="px-3 py-3 bg-background border-r border-border text-navy-100 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">event</span></div>
+                            <input type="text" class="w-full bg-transparent border-none text-sm font-bold text-navy focus:ring-0 px-4" value="12/15/2025">
+                            <span class="material-symbols-outlined text-navy-100 pr-4 text-[18px] cursor-pointer">calendar_today</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[11px] font-bold text-navy-100 uppercase tracking-widest ml-1">End Date</label>
+                        <div class="flex items-center bg-surface border border-border rounded-xl overflow-hidden focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 transition-all shadow-sm">
+                            <div class="px-3 py-3 bg-background border-r border-border text-navy-100 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">event</span></div>
+                            <input type="text" class="w-full bg-transparent border-none text-sm font-bold text-navy focus:ring-0 px-4" value="12/19/2025">
+                            <span class="material-symbols-outlined text-navy-100 pr-4 text-[18px] cursor-pointer">calendar_today</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Users -->
+            <div id="admin-tab-users" class="admin-tab-content hidden fade-in">
+                <div class="flex flex-col lg:flex-row items-center justify-between mb-6 bg-surface p-3 rounded-2xl border border-border shadow-soft gap-4">
+                    <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+                        <span class="px-3 py-2 bg-background border border-border rounded-xl text-xs font-bold text-navy flex items-center gap-2 shadow-sm">User Name <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error transition-colors">close</span></span>
+                        <span class="px-3 py-2 bg-background border border-border rounded-xl text-xs font-bold text-navy flex items-center gap-2 shadow-sm">Trade Show Name <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error transition-colors">close</span></span>
+                        <span class="px-3 py-2 bg-background border border-border rounded-xl text-xs font-bold text-navy flex items-center gap-2 shadow-sm">Actions <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error transition-colors">close</span></span>
+                        <button class="ml-2 flex items-center gap-1 text-sm font-bold text-navy hover:text-brand transition-colors"><span class="material-symbols-outlined text-[18px]">filter_alt_off</span> Clear</button>
+                    </div>
+                    <div class="relative w-full lg:w-72">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-navy-100 text-[18px]">search</span>
+                        <input type="text" class="w-full pl-12 pr-4 py-2.5 bg-background border border-border rounded-xl text-sm font-medium focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none shadow-sm" placeholder="Search keyword">
+                    </div>
+                </div>
+
+                <div class="bg-surface rounded-[24px] shadow-soft border border-border overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[700px]">
+                            <thead>
+                                <tr class="bg-background border-b border-border">
+                                    <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide">
+                                        <div class="flex items-center gap-2 cursor-pointer hover:text-navy transition-colors">User Name <span class="material-symbols-outlined text-[16px]">swap_vert</span></div>
+                                    </th>
+                                    <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide">
+                                        <div class="flex items-center gap-2 cursor-pointer hover:text-navy transition-colors">Trade Show Name <span class="material-symbols-outlined text-[16px]">swap_vert</span></div>
+                                    </th>
+                                    <th class="px-8 py-4 text-xs font-bold text-navy-100 uppercase tracking-wide text-center">
+                                        <div class="flex items-center justify-center gap-2 cursor-pointer hover:text-navy transition-colors">Actions <span class="material-symbols-outlined text-[16px]">swap_vert</span></div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-border/50">
+                                <tr class="hover:bg-background/50 transition-colors">
+                                    <td class="px-8 py-5 text-sm font-bold text-navy">Mobile User</td>
+                                    <td class="px-8 py-5 text-sm font-semibold text-navy-100">Calendar Test Trade Show 2</td>
+                                    <td class="px-8 py-5 text-center">
+                                        <button class="p-2 text-error hover:bg-error-light rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Images -->
+            <div id="admin-tab-images" class="admin-tab-content hidden fade-in">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div class="flex items-center gap-2 mb-4 w-fit px-4 py-2 bg-brand-light rounded-xl border border-brand/20">
+                            <div class="w-6 h-6 rounded-full bg-brand flex items-center justify-center text-white"><span class="material-symbols-outlined text-[14px]">image</span></div>
+                            <span class="font-bold text-brand text-sm tracking-wide">Images Count: 1</span>
+                        </div>
+                        <div class="bg-surface rounded-[24px] border border-border p-5 shadow-soft relative group overflow-hidden">
+                             <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&auto=format&fit=crop" class="w-full h-[500px] object-cover rounded-xl" alt="Preview"/>
+                             <div class="mt-5 flex items-center justify-between px-5 py-3 bg-background border border-border rounded-xl">
+                                 <span class="text-xs font-semibold text-navy-100 font-mono">scaled_281bdde1-17e7...9028.jpg</span>
+                                 <button class="text-error hover:bg-error-light p-2 rounded-lg transition-colors border border-error/20 bg-surface shadow-sm"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                             </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-1 pt-4">
+                        <h3 class="text-2xl font-bold text-navy mb-6 font-headline tracking-tight">Upload Your Images</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="px-6 py-3 bg-sidebar text-white rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-sidebar-hover shadow-lg transition-all"><span class="material-symbols-outlined text-[18px]">add</span> Choose Files</button>
+                            <button class="px-6 py-3 bg-background text-navy-100 border border-border rounded-xl text-sm font-bold flex items-center gap-2 cursor-not-allowed opacity-70"><span class="material-symbols-outlined text-[18px]">upload</span> Upload</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE 4: BLANK LEAD DETAILS (SIDEBAR LINK)
+    ═══════════════════════════════════════════ -->
+    <div id="page-leads" class="page lg:pl-20">
+        <main class="pt-24 px-8 pb-12 max-w-[1600px] mx-auto min-h-screen">
+            
+            <div class="flex items-center justify-between mb-6 mt-4">
+                <div>
+                <!-- Leads Data Table -->
+                <div class="bg-surface rounded-[24px] shadow-soft border border-border overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[1400px]">
+                            <thead>
+                                <tr class="bg-background border-b border-border">
+                                    <th class="px-6 py-4 text-xs font-bold text-navy uppercase tracking-wide">
+                                        <div class="flex items-center gap-2 cursor-pointer hover:text-brand transition-colors"># <span class="material-symbols-outlined text-[16px]">swap_vert</span> <span class="material-symbols-outlined text-[14px] text-navy-100">filter_alt</span></div>
+                                    </th>
+                                    <th class="px-6 py-4 text-xs font-bold text-navy uppercase tracking-wide">
+                                        <div class="flex items-center gap-2 cursor-pointer hover:text-brand transition-colors">Status <span class="material-symbols-outlined text-[16px]">swap_vert</span> <span class="material-symbols-outlined text-[14px] text-navy-100">filter_alt</span></div>
+                                    </th>
+                                    <th class="px-6 py-4 text-xs font-bold text-navy uppercase tracking-wide">
+                                        <div class="flex items-center gap-2 cursor-pointer hover:text-brand transition-colors">First Name <span class="material-symbols-outlined text-[16px]">swap_vert</span> <span class="material-symbols-outlined text-[14px] text-navy-100">filter_alt</span></div>
+                                    </th>
+                                    <th class="px-6 py-4 text-xs font-bold text-navy uppercase tracking-wide">
+                                        <div class="flex items-center gap-2 cursor-pointer hover:text-brand transition-colors">Last Name <span class="material-symbols-outlined text-[16px]">swap_vert</span> <span class="material-symbols-outlined text-[14px] text-navy-100">filter_alt</span></div>
+                                    </th>
+                                    <th class="px-6 py-4 text-xs font-bold text-navy uppercase tracking-wide">Created At</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-navy uppercase tracking-wide">
+                                        <div class="flex items-center gap-2 cursor-pointer hover:text-brand transition-colors">Created By <span class="material-symbols-outlined text-[16px]">swap_vert</span> <span class="material-symbols-outlined text-[14px] text-navy-100">filter_alt</span></div>
+                                    </th>
+                                    <th class="px-6 py-4 text-xs font-bold text-navy uppercase tracking-wide">
+                                        <div class="flex items-center gap-2 cursor-pointer hover:text-brand transition-colors">Email ID <span class="material-symbols-outlined text-[16px]">swap_vert</span> <span class="material-symbols-outlined text-[14px] text-navy-100">filter_alt</span></div>
+                                    </th>
+                                    <th class="px-6 py-4 text-xs font-bold text-navy uppercase tracking-wide">
+                                        <div class="flex items-center gap-2 cursor-pointer hover:text-brand transition-colors">Phone Number <span class="material-symbols-outlined text-[16px]">swap_vert</span> <span class="material-symbols-outlined text-[14px] text-navy-100">filter_alt</span></div>
+                                    </th>
+                                    <th class="px-6 py-4 text-xs font-bold text-navy uppercase tracking-wide">
+                                        <div class="flex items-center gap-2 cursor-pointer hover:text-brand transition-colors">Company Name <span class="material-symbols-outlined text-[16px]">swap_vert</span> <span class="material-symbols-outlined text-[14px] text-navy-100">filter_alt</span></div>
+                                    </th>
+                                    <th class="px-6 py-4 text-xs font-bold text-navy uppercase tracking-wide text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-border/50 text-sm">
+                                <tr class="hover:bg-background/50 transition-colors">
+                                    <td class="px-6 py-4"><img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?w=32&h=32&fit=crop" class="w-8 h-8 rounded border border-border object-cover" alt="thumb"/></td>
+                                    <td class="px-6 py-4 text-navy font-medium">Lead Created</td>
+                                    <td class="px-6 py-4 text-navy">Vinay</td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy font-medium">02/16/2026</td>
+                                    <td class="px-6 py-4 text-navy">Mobile User</td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy">Jack In The Box</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button class="text-info hover:bg-info-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">edit_square</span></button>
+                                            <button class="text-error hover:bg-error-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[22px]">close</span></button>
+                                            <button class="text-orange-400 hover:bg-orange-50 p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chat_bubble</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background/50 transition-colors">
+                                    <td class="px-6 py-4"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=32&h=32&fit=crop" class="w-8 h-8 rounded border border-border object-cover" alt="thumb"/></td>
+                                    <td class="px-6 py-4 text-navy font-medium">Synced To BIS</td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy font-medium">03/06/2026</td>
+                                    <td class="px-6 py-4 text-navy">Mobile User</td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button class="text-info hover:bg-info-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">edit_square</span></button>
+                                            <button class="text-error hover:bg-error-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[22px]">close</span></button>
+                                            <button class="text-orange-400 hover:bg-orange-50 p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chat_bubble</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background/50 transition-colors">
+                                    <td class="px-6 py-4"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=32&h=32&fit=crop" class="w-8 h-8 rounded border border-border object-cover" alt="thumb"/></td>
+                                    <td class="px-6 py-4 text-navy font-medium">Synced To BIS</td>
+                                    <td class="px-6 py-4 text-navy">Raj</td>
+                                    <td class="px-6 py-4 text-navy">Narayan</td>
+                                    <td class="px-6 py-4 text-navy font-medium">04/01/2026</td>
+                                    <td class="px-6 py-4 text-navy">Mobile User</td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy">Jack In The Box</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button class="text-info hover:bg-info-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">edit_square</span></button>
+                                            <button class="text-error hover:bg-error-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[22px]">close</span></button>
+                                            <button class="text-orange-400 hover:bg-orange-50 p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chat_bubble</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background/50 transition-colors">
+                                    <td class="px-6 py-4"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=32&h=32&fit=crop" class="w-8 h-8 rounded border border-border object-cover" alt="thumb"/></td>
+                                    <td class="px-6 py-4 text-navy font-medium">Synced To BIS</td>
+                                    <td class="px-6 py-4 text-navy">Vinay</td>
+                                    <td class="px-6 py-4 text-navy">Kumar</td>
+                                    <td class="px-6 py-4 text-navy font-medium">01/19/2026</td>
+                                    <td class="px-6 py-4 text-navy">Mobile User</td>
+                                    <td class="px-6 py-4 text-navy">kuvinay@altametrics.com</td>
+                                    <td class="px-6 py-4 text-navy">2558046135</td>
+                                    <td class="px-6 py-4 text-navy">Jack In The Box</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button class="text-info hover:bg-info-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">edit_square</span></button>
+                                            <button class="text-error hover:bg-error-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[22px]">close</span></button>
+                                            <button class="text-orange-400 hover:bg-orange-50 p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chat_bubble</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background/50 transition-colors">
+                                    <td class="px-6 py-4"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=32&h=32&fit=crop" class="w-8 h-8 rounded border border-border object-cover" alt="thumb"/></td>
+                                    <td class="px-6 py-4 text-navy font-medium">Synced To BIS</td>
+                                    <td class="px-6 py-4 text-navy">Austin</td>
+                                    <td class="px-6 py-4 text-navy">Narayan</td>
+                                    <td class="px-6 py-4 text-navy font-medium">04/17/2026</td>
+                                    <td class="px-6 py-4 text-navy">Mobile User</td>
+                                    <td class="px-6 py-4 text-navy">austinr@gmail.com</td>
+                                    <td class="px-6 py-4 text-navy">9012345678</td>
+                                    <td class="px-6 py-4 text-navy">Starbucks</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button class="text-info hover:bg-info-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">edit_square</span></button>
+                                            <button class="text-error hover:bg-error-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[22px]">close</span></button>
+                                            <button class="text-orange-400 hover:bg-orange-50 p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chat_bubble</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background/50 transition-colors">
+                                    <td class="px-6 py-4"><div class="w-8 h-8 rounded border border-border bg-navy-50/20"></div></td>
+                                    <td class="px-6 py-4 text-navy font-medium">Lead Created</td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy font-medium">03/10/2026</td>
+                                    <td class="px-6 py-4 text-navy">Mobile User</td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy">Test Acuity Solutions, Inc.</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button class="text-info hover:bg-info-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">edit_square</span></button>
+                                            <button class="text-success hover:bg-success-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[24px]">check</span></button>
+                                            <button class="text-orange-400 hover:bg-orange-50 p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chat_bubble</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background/50 transition-colors">
+                                    <td class="px-6 py-4"><img src="https://images.unsplash.com/photo-1555421689-d68471e189f2?w=32&h=32&fit=crop" class="w-8 h-8 rounded border border-border object-cover" alt="thumb"/></td>
+                                    <td class="px-6 py-4 text-navy font-medium">Synced To BIS</td>
+                                    <td class="px-6 py-4 text-navy">Vinay</td>
+                                    <td class="px-6 py-4 text-navy">Baliyan</td>
+                                    <td class="px-6 py-4 text-navy font-medium">12/19/2025</td>
+                                    <td class="px-6 py-4 text-navy">Mobile User</td>
+                                    <td class="px-6 py-4 text-navy">vinay58469@yopmail.com</td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy">Jack In The Box</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button class="text-info hover:bg-info-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">edit_square</span></button>
+                                            <button class="text-error hover:bg-error-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[22px]">close</span></button>
+                                            <button class="text-orange-400 hover:bg-orange-50 p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chat_bubble</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background/50 transition-colors">
+                                    <td class="px-6 py-4"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=32&h=32&fit=crop" class="w-8 h-8 rounded border border-border object-cover" alt="thumb"/></td>
+                                    <td class="px-6 py-4 text-navy font-medium">Synced To BIS</td>
+                                    <td class="px-6 py-4 text-navy">vinay</td>
+                                    <td class="px-6 py-4 text-navy">baliyan</td>
+                                    <td class="px-6 py-4 text-navy font-medium">01/15/2026</td>
+                                    <td class="px-6 py-4 text-navy">Mobile User</td>
+                                    <td class="px-6 py-4 text-navy">agussb@yahoo.com</td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy">Denny's</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button class="text-info hover:bg-info-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">edit_square</span></button>
+                                            <button class="text-error hover:bg-error-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[22px]">close</span></button>
+                                            <button class="text-orange-400 hover:bg-orange-50 p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chat_bubble</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background/50 transition-colors">
+                                    <td class="px-6 py-4"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=32&h=32&fit=crop" class="w-8 h-8 rounded border border-border object-cover" alt="thumb"/></td>
+                                    <td class="px-6 py-4 text-navy font-medium">Synced To BIS</td>
+                                    <td class="px-6 py-4 text-navy">Raj</td>
+                                    <td class="px-6 py-4 text-navy">Narayan</td>
+                                    <td class="px-6 py-4 text-navy font-medium">04/10/2026</td>
+                                    <td class="px-6 py-4 text-navy">Mobile User</td>
+                                    <td class="px-6 py-4 text-navy">rnarayan@altametrics.com</td>
+                                    <td class="px-6 py-4 text-navy">9012345678</td>
+                                    <td class="px-6 py-4 text-navy">Coffee & Tea Bar Holding</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button class="text-info hover:bg-info-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">edit_square</span></button>
+                                            <button class="text-error hover:bg-error-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[22px]">close</span></button>
+                                            <button class="text-orange-400 hover:bg-orange-50 p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chat_bubble</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background/50 transition-colors">
+                                    <td class="px-6 py-4"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=32&h=32&fit=crop" class="w-8 h-8 rounded border border-border object-cover" alt="thumb"/></td>
+                                    <td class="px-6 py-4 text-navy font-medium">Synced To CRM</td>
+                                    <td class="px-6 py-4 text-navy">Sarah</td>
+                                    <td class="px-6 py-4 text-navy">Mitchell</td>
+                                    <td class="px-6 py-4 text-navy font-medium">04/12/2026</td>
+                                    <td class="px-6 py-4 text-navy">Mobile User</td>
+                                    <td class="px-6 py-4 text-navy">sarah.m@techflow.io</td>
+                                    <td class="px-6 py-4 text-navy">8025550198</td>
+                                    <td class="px-6 py-4 text-navy">TechFlow Systems</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button class="text-info hover:bg-info-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">edit_square</span></button>
+                                            <button class="text-error hover:bg-error-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[22px]">close</span></button>
+                                            <button class="text-orange-400 hover:bg-orange-50 p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chat_bubble</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-background/50 transition-colors">
+                                    <td class="px-6 py-4"><div class="w-8 h-8 rounded border border-border bg-navy-50/20"></div></td>
+                                    <td class="px-6 py-4 text-navy font-medium">Lead Created</td>
+                                    <td class="px-6 py-4 text-navy">James</td>
+                                    <td class="px-6 py-4 text-navy">Lowery</td>
+                                    <td class="px-6 py-4 text-navy font-medium">04/14/2026</td>
+                                    <td class="px-6 py-4 text-navy">Mobile User</td>
+                                    <td class="px-6 py-4 text-navy">j.lowery@vertex.com</td>
+                                    <td class="px-6 py-4 text-navy"></td>
+                                    <td class="px-6 py-4 text-navy">Vertex Logistics</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button class="text-info hover:bg-info-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">edit_square</span></button>
+                                            <button class="text-success hover:bg-success-light p-1 rounded transition-colors"><span class="material-symbols-outlined text-[24px]">check</span></button>
+                                            <button class="text-orange-400 hover:bg-orange-50 p-1 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chat_bubble</span></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-surface border-t border-border px-8 py-4 flex items-center justify-between">
+                        <p class="text-sm font-semibold text-navy-100">Showing 1 to 11 of 1,248 leads</p>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 rounded-lg bg-brand text-white text-xs font-bold">1</button>
+                            <button class="w-8 h-8 rounded-lg text-navy hover:bg-background text-xs font-bold transition-colors">2</button>
+                            <button class="w-8 h-8 rounded-lg text-navy hover:bg-background text-xs font-bold transition-colors">3</button>
+                            <span class="text-navy-100 px-1 font-bold">...</span>
+                            <button class="w-8 h-8 rounded-lg text-navy hover:bg-background text-xs font-bold transition-colors">114</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         NAVIGATION LOGIC
+    ═══════════════════════════════════════════ -->
+    <script>
+        const pages = {
+            dashboard: document.getElementById('page-dashboard'), // List of events
+            'event-details': document.getElementById('page-event-details'), // Specific event view
+            admin: document.getElementById('page-admin'),
+            leads: document.getElementById('page-leads'),
+        };
+
+        function switchPage(target) {
+            // Hide all pages
+            Object.values(pages).forEach(p => {
+                if(p) p.classList.remove('active', 'fade-in');
+            });
+
+            // Show selected page
+            const page = pages[target];
+            if (page) {
+                page.classList.add('active');
+                void page.offsetWidth; // trigger reflow
+                page.classList.add('fade-in');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Sync Sidebar Navigation Highlight
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('bg-brand', 'text-white', 'shadow-brand');
+                link.classList.add('text-white/60');
+            });
+            
+            // If we are looking at event-details, keep the "Dashboard" sidebar link active
+            let sidebarTarget = target;
+            if (target === 'event-details') {
+                sidebarTarget = 'dashboard';
+            }
+
+            const activeSidebarLink = document.querySelector(`.sidebar-link[data-page="${sidebarTarget}"]`);
+            if(activeSidebarLink) {
+                activeSidebarLink.classList.remove('text-white/60');
+                activeSidebarLink.classList.add('bg-brand', 'text-white', 'shadow-brand');
+            }
+        }
+
+        // Admin Tabs switching Logic
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-brand', 'text-white', 'shadow-brand');
+                btn.classList.add('text-navy-100', 'bg-transparent');
+            });
+            
+            document.getElementById(`admin-tab-${tabName}`).style.display = 'block';
+            const activeBtn = document.querySelector(`[data-admin-tab="${tabName}"]`);
+            if(activeBtn) {
+                activeBtn.classList.remove('text-navy-100', 'bg-transparent');
+                activeBtn.classList.add('bg-brand', 'text-white', 'shadow-brand');
+            }
+
+            // Swap Top Right action buttons based on tab
+            const actionsContainer = document.getElementById('admin-actions');
+            if(tabName === 'details' || tabName === 'images') {
+                actionsContainer.innerHTML = `
+                    <button class="bg-brand text-white px-6 py-2.5 rounded-xl flex items-center gap-2 font-bold shadow-brand hover:bg-brand-hover transition-all text-sm">
+                        <span class="material-symbols-outlined text-[18px]">edit</span> Update
+                    </button>
+                    <button class="bg-surface text-navy px-5 py-2.5 border border-border rounded-xl flex items-center gap-2 font-bold shadow-sm hover:shadow-soft-sm transition-all text-sm">
+                        <span class="material-symbols-outlined text-[18px]">arrow_back</span> Back
+                    </button>
+                `;
+            } else if (tabName === 'users') {
+                actionsContainer.innerHTML = `
+                    <button class="bg-brand text-white px-6 py-2.5 rounded-xl flex items-center gap-2 font-bold shadow-brand hover:bg-brand-hover transition-all text-sm">
+                        <span class="material-symbols-outlined text-[18px]">person_add</span> Add Trade Show User
+                    </button>
+                    <button class="bg-surface text-navy px-5 py-2.5 border border-border rounded-xl flex items-center gap-2 font-bold shadow-sm hover:shadow-soft-sm transition-all text-sm">
+                        <span class="material-symbols-outlined text-[18px]">arrow_back</span> Back
+                    </button>
+                `;
+            }
+        }
+
+        // Attach click listeners to sidebar links
+        document.querySelectorAll('.sidebar-link[data-page]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage(link.getAttribute('data-page'));
+            });
+        });
+
+        // Initialize default view to Dashboard (The list of events)
+        switchPage('dashboard');
+
+        // Filter Logic for Dashboard List
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioRows = document.querySelectorAll('.portfolio-row');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.className = 'filter-btn px-5 py-2 text-navy-100 hover:text-navy hover:bg-background transition-all rounded-xl text-sm font-bold';
+                });
+                btn.className = 'filter-btn bg-brand text-white px-5 py-2 rounded-xl font-bold text-sm shadow-brand transition-all';
+                const filterValue = btn.getAttribute('data-filter');
+                portfolioRows.forEach(row => {
+                    if (filterValue === 'all' || row.getAttribute('data-status') === filterValue) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
